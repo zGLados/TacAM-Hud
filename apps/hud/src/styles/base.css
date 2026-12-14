@@ -127,9 +127,12 @@ body {
   width: 100%;
   height: 100%;
 }
+/* Scaled from the top-left corner; the box is enlarged by 1/scale so it still fills the viewport. */
 .hud__layout {
-  width: 100%;
-  height: 100%;
+  width: calc(100% / var(--hud-scale, 1));
+  height: calc(100% / var(--hud-scale, 1));
+  transform: scale(var(--hud-scale, 1));
+  transform-origin: 0 0;
   perspective: 500px;
   transition: opacity 0.4s;
 }
