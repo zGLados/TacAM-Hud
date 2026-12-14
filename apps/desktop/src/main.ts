@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { app, BrowserWindow, clipboard, dialog, globalShortcut, Menu, shell } from 'electron';
+import { app, BrowserWindow, clipboard, dialog, globalShortcut, Menu, screen, shell } from 'electron';
 import { createTacamServer, type TacamServer } from '@tacam/server';
 import { checkForUpdates } from './updater';
 
@@ -48,9 +48,13 @@ function toggleOverlay() {
     overlayWindow.close();
     return;
   }
+  const { x, y, width, height } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).bounds;
   overlayWindow = new BrowserWindow({
-    width: 1920,
-    height: 1080,
+    x,
+    y,
+    width,
+    height,
+    resizable: false,
     transparent: true,
     frame: false,
     alwaysOnTop: true,

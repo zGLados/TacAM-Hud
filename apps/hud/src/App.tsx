@@ -16,8 +16,23 @@ function useTheme() {
   }, [theme]);
 }
 
+/** The HUD is designed for 1920×1080; on other sizes the whole layout is scaled to fit (--hud-scale). */
+function useScale() {
+  useEffect(() => {
+    const update = () =>
+      document.documentElement.style.setProperty(
+        '--hud-scale',
+        String(Math.min(window.innerWidth / 1920, window.innerHeight / 1080) || 1)
+      );
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+}
+
 export function App() {
   useTheme();
+  useScale();
   const scene = useActiveScene();
   return (
     <>
